@@ -4,8 +4,11 @@ Home Assistant integration for Blauberg VENTO units.
 
 ## Supported models
 
-- **Blauberg VENTO Expert A50-1 W**, original generation. The integration uses
-  `mobile` requests and `master` replies on UDP port 4000.
+This integration targets Blauberg **VENTO Expert** and **VENTO Expert Duo**
+units that use the original local smart home protocol. Blauberg documents this
+protocol for the **VENTO Expert A50-1 W** and **VENTO Expert Duo A30-1 W**. It
+uses `mobile` requests and `master` replies on UDP port 4000.
+[Blauberg smart home protocol specification](https://www.nrjbox.se/document/blauberg/smart.home.pdf)
 
 Check the full model name on the unit label. Models marked **V.2** use a
 separate protocol with a binary packet header.
@@ -61,19 +64,18 @@ documented UDP commands for this generation.
 
 ## Timer byte order
 
-The manufacturer's examples encode durations in three bytes with the most
-significant byte first. The supplied C++ logger reads multibyte values in the
-reverse order. In **Auto** mode, the integration selects a byte order when only
-one interpretation of the received values in seconds falls within the
-documented range. Timer duration controls stay disabled until the reply
-identifies the byte order. You can set the byte order explicitly under
-**Reconfigure**. Check the displayed durations against the app before changing
-them for the first time.
+Timer durations are sent as three-byte values in seconds. In the example
+settings reply, `00 70 80` represents eight hours in big-endian order.
+
+In **Auto** mode, the integration selects a byte order when only one
+interpretation of the received values falls within the documented range. Timer
+duration controls stay disabled until the reply identifies the byte order. You
+can select **Big endian** or **Little endian** explicitly under **Reconfigure**.
+Check the displayed durations against the app before changing them for the
+first time.
 
 The integration reads the current state before sending a toggle command. It
 sends the command once even if the device does not acknowledge it. After a
 change, it reads the state again and reports any mismatch.
-
-[Blauberg smart home specification for the original VENTO Expert A50-1 W](https://www.nrjbox.se/document/blauberg/smart.home.pdf)
 
 [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTION.md) · [Security](SECURITY.md)

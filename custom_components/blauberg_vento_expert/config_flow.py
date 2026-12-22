@@ -29,8 +29,8 @@ SCHEMA = vol.Schema(
             SelectSelectorConfig(
                 options=[
                     SelectOptionDict(value="auto", label="Auto"),
-                    SelectOptionDict(value="big", label="Big endian (Blauberg PDF)"),
-                    SelectOptionDict(value="little", label="Little endian (C++)"),
+                    SelectOptionDict(value="big", label="Big endian"),
+                    SelectOptionDict(value="little", label="Little endian"),
                 ]
             )
         ),
