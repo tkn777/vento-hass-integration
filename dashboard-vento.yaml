@@ -1,0 +1,195 @@
+# Vollständige Konfiguration für ein separates Dashboard.
+# Bei anderen Gerätenamen oder vorhandenen IDs die Entitäten anpassen.
+views:
+  - type: sections
+    title: Lüftung
+    path: lueftung
+    icon: mdi:fan
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: VENTO 1
+          - type: tile
+            entity: fan.vento_1_power
+            features:
+              - type: fan-speed
+                style: buttons
+          - type: entities
+            title: Betrieb
+            show_header_toggle: false
+            entities:
+              - select.vento_1_airflow
+              - sensor.vento_1_speed
+              - number.vento_1_manual_speed
+              - select.vento_1_timer_mode
+              - sensor.vento_1_countdown
+              - binary_sensor.vento_1_boost
+              - sensor.vento_1_humidity
+              - binary_sensor.vento_1_alarm
+              - binary_sensor.vento_1_filter_due
+          - type: history-graph
+            title: Luftfeuchtigkeit
+            hours_to_show: 24
+            entities:
+              - sensor.vento_1_humidity
+          - type: entities
+            title: Einstellungen
+            show_header_toggle: false
+            entities:
+              - number.vento_1_night_duration
+              - number.vento_1_party_duration
+              - number.vento_1_boost_delay
+              - switch.vento_1_humidity_enabled
+              - number.vento_1_humidity_threshold
+              - switch.vento_1_relay_enabled
+              - switch.vento_1_voltage_enabled
+              - number.vento_1_voltage_threshold
+              - switch.vento_1_cloud_enabled
+          - type: entities
+            title: Diagnose
+            show_header_toggle: false
+            entities:
+              - sensor.vento_1_analog_input
+              - binary_sensor.vento_1_humidity_triggered
+              - binary_sensor.vento_1_relay_triggered
+              - binary_sensor.vento_1_voltage_triggered
+              - sensor.vento_1_master_address
+              - sensor.vento_1_slave_count
+              - sensor.vento_1_slave_slots
+          - type: button
+            entity: button.vento_1_reset_filter
+            name: Filteranzeige zurücksetzen
+            icon: mdi:air-filter
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.vento_1_reset_filter
+              confirmation:
+                text: Filteranzeige nach der Wartung zurücksetzen?
+      - type: grid
+        cards:
+          - type: heading
+            heading: VENTO 2
+          - type: tile
+            entity: fan.vento_2_power
+            features:
+              - type: fan-speed
+                style: buttons
+          - type: entities
+            title: Betrieb
+            show_header_toggle: false
+            entities:
+              - select.vento_2_airflow
+              - sensor.vento_2_speed
+              - number.vento_2_manual_speed
+              - select.vento_2_timer_mode
+              - sensor.vento_2_countdown
+              - binary_sensor.vento_2_boost
+              - sensor.vento_2_humidity
+              - binary_sensor.vento_2_alarm
+              - binary_sensor.vento_2_filter_due
+          - type: history-graph
+            title: Luftfeuchtigkeit
+            hours_to_show: 24
+            entities:
+              - sensor.vento_2_humidity
+          - type: entities
+            title: Einstellungen
+            show_header_toggle: false
+            entities:
+              - number.vento_2_night_duration
+              - number.vento_2_party_duration
+              - number.vento_2_boost_delay
+              - switch.vento_2_humidity_enabled
+              - number.vento_2_humidity_threshold
+              - switch.vento_2_relay_enabled
+              - switch.vento_2_voltage_enabled
+              - number.vento_2_voltage_threshold
+              - switch.vento_2_cloud_enabled
+          - type: entities
+            title: Diagnose
+            show_header_toggle: false
+            entities:
+              - sensor.vento_2_analog_input
+              - binary_sensor.vento_2_humidity_triggered
+              - binary_sensor.vento_2_relay_triggered
+              - binary_sensor.vento_2_voltage_triggered
+              - sensor.vento_2_master_address
+              - sensor.vento_2_slave_count
+              - sensor.vento_2_slave_slots
+          - type: button
+            entity: button.vento_2_reset_filter
+            name: Filteranzeige zurücksetzen
+            icon: mdi:air-filter
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.vento_2_reset_filter
+              confirmation:
+                text: Filteranzeige nach der Wartung zurücksetzen?
+      - type: grid
+        cards:
+          - type: heading
+            heading: VENTO 3
+          - type: tile
+            entity: fan.vento_3_power
+            features:
+              - type: fan-speed
+                style: buttons
+          - type: entities
+            title: Betrieb
+            show_header_toggle: false
+            entities:
+              - select.vento_3_airflow
+              - sensor.vento_3_speed
+              - number.vento_3_manual_speed
+              - select.vento_3_timer_mode
+              - sensor.vento_3_countdown
+              - binary_sensor.vento_3_boost
+              - sensor.vento_3_humidity
+              - binary_sensor.vento_3_alarm
+              - binary_sensor.vento_3_filter_due
+          - type: history-graph
+            title: Luftfeuchtigkeit
+            hours_to_show: 24
+            entities:
+              - sensor.vento_3_humidity
+          - type: entities
+            title: Einstellungen
+            show_header_toggle: false
+            entities:
+              - number.vento_3_night_duration
+              - number.vento_3_party_duration
+              - number.vento_3_boost_delay
+              - switch.vento_3_humidity_enabled
+              - number.vento_3_humidity_threshold
+              - switch.vento_3_relay_enabled
+              - switch.vento_3_voltage_enabled
+              - number.vento_3_voltage_threshold
+              - switch.vento_3_cloud_enabled
+          - type: entities
+            title: Diagnose
+            show_header_toggle: false
+            entities:
+              - sensor.vento_3_analog_input
+              - binary_sensor.vento_3_humidity_triggered
+              - binary_sensor.vento_3_relay_triggered
+              - binary_sensor.vento_3_voltage_triggered
+              - sensor.vento_3_master_address
+              - sensor.vento_3_slave_count
+              - sensor.vento_3_slave_slots
+          - type: button
+            entity: button.vento_3_reset_filter
+            name: Filteranzeige zurücksetzen
+            icon: mdi:air-filter
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.vento_3_reset_filter
+              confirmation:
+                text: Filteranzeige nach der Wartung zurücksetzen?

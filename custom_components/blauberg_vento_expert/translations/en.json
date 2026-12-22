@@ -1,0 +1,149 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add VENTO Expert",
+        "data": {
+          "name": "Name",
+          "host": "Master IPv4 address",
+          "timer_byte_order": "Timer byte order"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure VENTO Expert",
+        "data": {
+          "name": "Name",
+          "host": "Master IPv4 address",
+          "timer_byte_order": "Timer byte order"
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Enter a name.",
+      "invalid_ip": "Enter a valid IPv4 address.",
+      "already_configured": "This address is already configured.",
+      "cannot_connect": "The master did not answer on UDP port 4000.",
+      "invalid_reply": "The reply does not match the legacy VENTO Expert protocol."
+    },
+    "abort": {
+      "already_configured": "This address is already configured.",
+      "reconfigure_successful": "The settings have been saved."
+    }
+  },
+  "entity": {
+    "fan": {
+      "power": {
+        "name": "Fan"
+      }
+    },
+    "select": {
+      "airflow": {
+        "name": "Airflow",
+        "state": {
+          "ventilation": "Ventilation",
+          "heat_recovery": "Heat recovery",
+          "supply": "Supply air"
+        }
+      },
+      "timer_mode": {
+        "name": "Timer mode",
+        "state": {
+          "normal": "Normal",
+          "night": "Night",
+          "party": "Party"
+        }
+      }
+    },
+    "number": {
+      "manual_speed": {
+        "name": "Manual speed"
+      },
+      "humidity_threshold": {
+        "name": "Humidity threshold"
+      },
+      "voltage_threshold": {
+        "name": "0–10 V threshold"
+      },
+      "night_duration": {
+        "name": "Night mode duration"
+      },
+      "party_duration": {
+        "name": "Party mode duration"
+      },
+      "boost_delay": {
+        "name": "Boost run-on time"
+      }
+    },
+    "switch": {
+      "humidity_enabled": {
+        "name": "Use humidity sensor"
+      },
+      "relay_enabled": {
+        "name": "Use relay input"
+      },
+      "voltage_enabled": {
+        "name": "Use 0–10 V input"
+      },
+      "cloud_enabled": {
+        "name": "Allow cloud control"
+      }
+    },
+    "sensor": {
+      "humidity": {
+        "name": "Humidity"
+      },
+      "speed": {
+        "name": "Selected speed"
+      },
+      "countdown": {
+        "name": "Timer remaining"
+      },
+      "night_duration": {
+        "name": "Night mode duration"
+      },
+      "party_duration": {
+        "name": "Party mode duration"
+      },
+      "boost_delay": {
+        "name": "Boost run-on time"
+      },
+      "analog_input": {
+        "name": "0–10 V input signal"
+      },
+      "slave_count": {
+        "name": "Linked devices online"
+      },
+      "slave_slots": {
+        "name": "Active linked device slots"
+      },
+      "master_address": {
+        "name": "Reported master IP"
+      }
+    },
+    "binary_sensor": {
+      "alarm": {
+        "name": "Fault"
+      },
+      "filter_due": {
+        "name": "Filter maintenance"
+      },
+      "boost": {
+        "name": "Boost active"
+      },
+      "humidity_triggered": {
+        "name": "Humidity threshold reached"
+      },
+      "relay_triggered": {
+        "name": "Relay input active"
+      },
+      "voltage_triggered": {
+        "name": "0–10 V threshold reached"
+      }
+    },
+    "button": {
+      "reset_filter": {
+        "name": "Reset filter indicator"
+      }
+    }
+  }
+}

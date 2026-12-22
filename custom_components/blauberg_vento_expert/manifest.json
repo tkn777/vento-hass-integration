@@ -1,0 +1,11 @@
+{
+  "domain": "blauberg_vento_expert",
+  "name": "Blauberg VENTO Expert",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/tkn777/vento-hass-integration#readme",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "requirements": [],
+  "version": "1.0.0-beta.1"
+}

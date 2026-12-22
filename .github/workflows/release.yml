@@ -1,0 +1,72 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*.[0-9]*.[0-9]*'
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    if: ${{ !github.event.deleted }}
+    uses: ./.github/workflows/lint.yml
+
+  release:
+    needs: lint
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare release
+        shell: bash
+        run: |
+          version_pattern='^v[0-9]+\.[0-9]+\.[0-9]+'
+          prerelease_pattern='(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
+          if [[ ! "$GITHUB_REF_NAME" =~ $version_pattern$prerelease_pattern ]]; then
+            echo 'Expected a version tag such as v1.0.0 or v1.0.0-beta.1.' >&2
+            exit 1
+          fi
+
+          version="${GITHUB_REF_NAME#v}"
+          component=custom_components/blauberg_vento_expert
+          manifest_version=$(jq -er '.version' "$component/manifest.json")
+          if [[ "$version" != "$manifest_version" ]]; then
+            printf 'Tag version %s does not match manifest version %s.\n' \
+              "$version" "$manifest_version" >&2
+            exit 1
+          fi
+
+          notes="$RUNNER_TEMP/vento-release-notes.md"
+          awk -v heading="## [$version]" '
+            index($0, heading) == 1 { found = 1; next }
+            found && /^## / { exit }
+            found
+          ' CHANGELOG.md > "$notes"
+          if ! grep -q '[^[:space:]]' "$notes"; then
+            echo "Changelog notes for $version are missing." >&2
+            exit 1
+          fi
+
+          archive="vento-hass-integration-$GITHUB_REF_NAME.zip"
+          git archive --format=zip --output="$RUNNER_TEMP/$archive" HEAD \
+            "$component" dashboard-vento.yaml README.md LICENSE
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          release_flags=()
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then
+            release_flags+=(--prerelease)
+          fi
+
+          archive="vento-hass-integration-$GITHUB_REF_NAME.zip"
+          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/$archive" \
+            --verify-tag --title "$GITHUB_REF_NAME" \
+            --notes-file "$RUNNER_TEMP/vento-release-notes.md" \
+            "${release_flags[@]}"
