@@ -7,6 +7,7 @@
 - Declare development dependencies in `pyproject.toml`.
 - The release ZIP contains the contents of `custom_components/` and can be
   extracted directly into `/config/custom_components/`.
+- Document release ZIP installation and identify the supported VENTO model.
 - Local Home Assistant integration for the original Blauberg VENTO Expert
   A50-1 W. Each master controls its own group of units.
 - Entities for operation, airflow mode, timers, sensors, unit status, and

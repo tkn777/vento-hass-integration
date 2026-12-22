@@ -2,8 +2,14 @@
 
 Home Assistant integration for Blauberg VENTO units.
 
-This local Python integration supports the original Blauberg VENTO Expert A50-1 W
-with `mobile` requests and `master` replies on UDP port 4000.
+## Supported models
+
+- **Blauberg VENTO Expert A50-1 W**, original generation. The integration uses
+  `mobile` requests and `master` replies on UDP port 4000.
+
+Check the full model name on the unit label. Models marked **V.2** use a
+separate protocol with a binary packet header.
+
 Each Home Assistant entry represents one master and its group. If you have
 three independently reachable masters, create three entries. If you have one
 master with two linked units, create a single entry for the master. The master
@@ -12,20 +18,24 @@ to show which linked units are online.
 
 ## Container installation
 
-1. Copy `custom_components/blauberg_vento_expert` into
-   `/config/custom_components/` in your Home Assistant volume. The container
-   must be able to read `/config/custom_components/blauberg_vento_expert/manifest.json`.
-2. Restart Home Assistant with `docker restart homeassistant`.
-3. Go to **Settings → Devices & services → Add integration** and search for
+1. Download the versioned installation ZIP from the release's **Assets** list.
+   For example, the ZIP for tag `v1.0.0-beta.1` is
+   `vento-hass-integration-v1.0.0-beta.1.zip`. [GitHub releases](https://github.com/tkn777/vento-hass-integration/releases)
+2. Extract the ZIP directly into `/config/custom_components/` in your
+   Home Assistant volume. Verify that the container can read
+   `/config/custom_components/blauberg_vento_expert/manifest.json`.
+3. Restart Home Assistant. For a container named `homeassistant`, run
+   `docker restart homeassistant`.
+4. Go to **Settings → Devices & services → Add integration** and search for
    **Blauberg VENTO Expert**. Enter a name and the current IPv4 address of a
    master. To change the address later, choose **Reconfigure** from the entry's
    menu. Registered entity IDs are preserved when the address changes.
-4. Repeat for each additional master address. Home Assistant must be able to
+5. Repeat for each additional master address. Home Assistant must be able to
    reach each address on UDP port 4000. If you use a VLAN firewall, allow
    traffic from the Home Assistant host to those addresses and allow replies.
 
-If you use the release ZIP, extract it directly into
-`/config/custom_components/` and continue with step 2.
+If you install from a checkout, copy the `custom_components/blauberg_vento_expert`
+folder into `/config/custom_components/` and continue with step 3.
 
 The `dashboard-vento.yaml` file contains a standalone dashboard with one
 section for each of three masters named `VENTO 1`, `VENTO 2`, and `VENTO 3`.
@@ -47,9 +57,7 @@ independent masters. You can also copy a section into an existing dashboard.
 
 The integration marks values as unavailable when the unit omits them from its
 response. Wi-Fi setup, device pairing, and firmware maintenance fall outside the
-documented UDP commands for this generation. The V.2 specification describes a
-separate protocol with a binary packet header. This integration uses the
-original protocol described below.
+documented UDP commands for this generation.
 
 ## Timer byte order
 
