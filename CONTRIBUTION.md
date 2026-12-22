@@ -1,31 +1,38 @@
-# Beiträge
+# Contributing
 
-Beschreibe Fehler in einem GitHub-Issue mit der Version der Integration und von
-Home Assistant, dem Gerätemodell, der Firmware und den Schritten zum
-Nachstellen. Entferne Zugangsdaten und andere vertrauliche Informationen aus
-Logs. Für Schwachstellen gilt die [Sicherheitsrichtlinie](SECURITY.md).
+Report bugs in a GitHub issue. Include the integration version, Home Assistant
+version, device model, firmware version, and steps to reproduce the issue.
+Remove credentials and other sensitive information from logs. Follow the
+[security policy](SECURITY.md) when reporting vulnerabilities.
 
-Halte Pull Requests auf eine Änderung begrenzt. Beschreibe, was du geprüft
-hast. Halte nutzerrelevante Änderungen im [Changelog](CHANGELOG.md) unter
-`[Unreleased]` fest. Für einen Test in Home Assistant folge der
-[Installationsanleitung](README.md#installation-im-container).
+Keep each pull request focused on one change and describe what you tested.
+Record user-facing changes under `[Unreleased]` in the
+[changelog](CHANGELOG.md). To test in Home Assistant, follow the
+[installation instructions](README.md#container-installation).
 
-## Lokale Prüfungen
+## Local checks
 
-Führe die Befehle mit Python 3.14 im Repository-Verzeichnis aus.
+From the repository root, create a virtual environment with Python 3.14.
+
+```console
+python -m venv .venv
+```
+
+Activate it with `. .venv/bin/activate` in Bash or
+`.\.venv\Scripts\Activate.ps1` in PowerShell. Install and run the lint tools.
 
 ```console
 python -m pip install -r requirements-dev.txt
-python -m ruff check --isolated --select E4,E7,E9,F --target-version py312 custom_components
+python -m ruff check custom_components
 python -m yamllint -d relaxed .github dashboard-vento.yaml
 ```
 
-Der Lint-Workflow prüft zusätzlich die JSON-Dateien der Integration.
+The lint workflow also validates the integration's JSON files.
 
 ## Releases
 
-Für eine Veröffentlichung müssen die Version im Integrationsmanifest und die
-Überschrift `## [VERSION]` im Changelog zum Tag `vVERSION` passen. Der Push
-eines solchen Tags startet den Release-Workflow. Nach erfolgreicher Prüfung
-veröffentlicht er ein Installations-ZIP mit den Notizen aus dem Changelog.
-Ein Tag mit Vorabversionssuffix wie `v1.0.0-beta.1` erzeugt ein GitHub-Prerelease.
+The version in the integration manifest and the `## [VERSION]` heading in the
+changelog must match the `vVERSION` tag. Pushing that tag starts the release
+workflow. Once the checks pass, the workflow publishes an installation ZIP with
+release notes from the changelog. A tag with a prerelease suffix such as
+`v1.0.0-beta.1` creates a GitHub prerelease.

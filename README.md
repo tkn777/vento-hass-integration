@@ -1,72 +1,71 @@
 # vento-hass-integration
 
-Integration for Blauberg Ventos
+Home Assistant integration for Blauberg VENTO units.
 
-Lokale Python-Integration für den ursprünglichen VENTO Expert W mit
-`mobile`-Anfragen und `master`-Antworten auf UDP-Port 4000.
-Ein Eintrag in Home Assistant entspricht einer Master-Anlage und ihrer Gruppe.
-Drei einzeln ansprechbare Master lassen sich als drei Einträge konfigurieren.
-Bei einem Master mit zwei gekoppelten Anlagen wird nur der Master eingetragen.
-Er steuert den Verbund. Den Online-Status der gekoppelten Anlagen stellt die
-Integration anhand der vom Master gemeldeten Plätze dar.
+This local Python integration supports the original VENTO Expert W with
+`mobile` requests and `master` replies on UDP port 4000.
+Each Home Assistant entry represents one master and its group. If you have
+three independently reachable masters, create three entries. If you have one
+master with two linked units, create a single entry for the master. The master
+controls the group, and the integration uses the slots reported by the master
+to show which linked units are online.
 
-## Installation im Container
+## Container installation
 
-1. Den Ordner `custom_components/blauberg_vento_expert` aus diesem Paket in
-   das Home-Assistant-Volume nach `/config/custom_components/` kopieren. Der
-   Container muss anschließend `/config/custom_components/blauberg_vento_expert/manifest.json`
-   sehen.
-2. Home Assistant mit `docker restart homeassistant` neu starten.
-3. Unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** nach
-   **Blauberg VENTO Expert** suchen. Namen und aktuelle IPv4-Adresse eines
-   Masters eintragen. Im Menü des Eintrags kannst du die Adresse später
-   unter **Neu konfigurieren** ändern. Die registrierten Entitäts-IDs
-   bleiben beim Adresswechsel erhalten.
-4. Bei mehreren Mastern den Vorgang für jede weitere Adresse wiederholen.
-   Home Assistant muss die jeweiligen IP-Adressen über UDP-Port 4000
-   erreichen. Bei einer VLAN-Firewall erlaubst du Verbindungen vom
-   Home-Assistant-Host zu diesen Adressen, einschließlich der Antworten.
+1. Copy `custom_components/blauberg_vento_expert` into
+   `/config/custom_components/` in your Home Assistant volume. The container
+   must be able to read `/config/custom_components/blauberg_vento_expert/manifest.json`.
+2. Restart Home Assistant with `docker restart homeassistant`.
+3. Go to **Settings → Devices & services → Add integration** and search for
+   **Blauberg VENTO Expert**. Enter a name and the current IPv4 address of a
+   master. To change the address later, choose **Reconfigure** from the entry's
+   menu. Registered entity IDs are preserved when the address changes.
+4. Repeat for each additional master address. Home Assistant must be able to
+   reach each address on UDP port 4000. If you use a VLAN firewall, allow
+   traffic from the Home Assistant host to those addresses and allow replies.
 
-Für drei Master mit den Namen `VENTO 1`, `VENTO 2` und `VENTO 3`
-enthält `dashboard-vento.yaml` ein vollständiges separates Dashboard mit
-einem Abschnitt pro Master. Lege dafür ein leeres Dashboard an und füge die
-Datei im Rohkonfigurationseditor ein. Bei anderen Namen, schon belegten
-Entitäts-IDs oder weniger als drei unabhängigen Mastern passe die Zeilen mit
-den Entitäts-IDs und die Abschnitte entsprechend an. Du kannst einen Abschnitt
-auch in ein bestehendes Dashboard kopieren.
+If you use the release ZIP, extract it directly into
+`/config/custom_components/` and continue with step 2.
 
-## Funktionen
+The `dashboard-vento.yaml` file contains a standalone dashboard with one
+section for each of three masters named `VENTO 1`, `VENTO 2`, and `VENTO 3`.
+Create an empty dashboard and paste the file contents into the raw
+configuration editor. Adjust the entity IDs and sections if you use different
+names, the default entity IDs are already in use, or you have fewer than three
+independent masters. You can also copy a section into an existing dashboard.
 
-| Bereich | Anzeigen und einstellen |
+## Features
+
+| Area | Monitoring and controls |
 | --- | --- |
-| Betrieb | Ein/Aus, drei Stufen, manueller Wert 22–255, Lüftung, Wärmerückgewinnung und Zuluft |
-| Timer | Normal-, Nacht- und Partybetrieb, Restzeit, Nacht- und Partydauer sowie Boost-Nachlauf |
-| Sensoren | Luftfeuchtigkeit, Feuchteschwelle, Relais- und 0–10-V-Eingang, 0–10-V-Signal und seine Schwelle |
-| Status | Boost, Sensor-Auslösung, Störung, Filterwartung und Filteranzeige zurücksetzen |
-| Anlagenverbund | Vom Master gemeldete IP, Anzahl und Plätze online gemeldeter Verbundgeräte |
-| Cloud | Freigabe am Gerät anzeigen und ändern. Home Assistant kommuniziert lokal. |
+| Operation | On/off, three speeds, manual speed value from 22 to 255, ventilation, heat recovery, and supply air |
+| Timers | Normal, night, and party modes, time remaining, night and party durations, and boost run-on time |
+| Sensors | Humidity and its threshold, relay and 0–10 V inputs, and the 0–10 V signal and its threshold |
+| Status | Boost, sensor triggers, faults, filter maintenance, and filter indicator reset |
+| Device group | Reported master IP, number of linked units online, and their active slots |
+| Cloud | View and change whether the unit allows cloud control. Home Assistant communicates locally. |
 
-Die Integration zeigt Werte als nicht verfügbar an, wenn das Gerät sie nicht
-meldet. WLAN-Einrichtung, Kopplung der Anlagen und Firmwarepflege fallen
-außerhalb der dokumentierten UDP-Kommandos dieser Gerätegeneration.
-Die V.2-Spezifikation mit binärem Paketkopf ist ein anderes Protokoll und wird
-von dieser Integration nicht verwendet.
+The integration marks values as unavailable when the unit omits them from its
+response. Wi-Fi setup, device pairing, and firmware maintenance fall outside the
+documented UDP commands for this generation. The V.2 specification describes a
+separate protocol with a binary packet header. This integration uses the
+original protocol described below.
 
-## Timer-Format
+## Timer byte order
 
-Die Herstellerbeispiele kodieren die Dauer in drei Bytes, höchstwertiges
-Byte zuerst. Der bereitgestellte C++-Logger liest mehrbyteige Zahlen in der
-umgekehrten Reihenfolge. Die Integration erkennt im Modus **Auto** die
-Reihenfolge, sobald die empfangenen Sekundenwerte nur in einer Reihenfolge
-im dokumentierten Bereich liegen. Solange die Antwort keine eindeutige
-Wahl erlaubt, bleiben die Timer-Bedienelemente für Dauern gesperrt.
-Unter **Neu konfigurieren** lässt sich die Reihenfolge explizit setzen.
-Vergleiche angezeigte Zeiten vor dem ersten Schreiben mit der App.
+The manufacturer's examples encode durations in three bytes with the most
+significant byte first. The supplied C++ logger reads multibyte values in the
+reverse order. In **Auto** mode, the integration selects a byte order when only
+one interpretation of the received values in seconds falls within the
+documented range. Timer duration controls stay disabled until the reply
+identifies the byte order. You can set the byte order explicitly under
+**Reconfigure**. Check the displayed durations against the app before changing
+them for the first time.
 
-Schaltbefehle lesen den aktuellen Zustand vor dem Umschalten. Sie werden bei
-ausbleibender Bestätigung nicht automatisch wiederholt. Nach einer Änderung
-fragt die Integration den Zustand erneut ab und meldet eine Abweichung.
+The integration reads the current state before sending a toggle command. It
+sends the command once even if the device does not acknowledge it. After a
+change, it reads the state again and reports any mismatch.
 
-[Blauberg Smart-Home-Spezifikation für den älteren VENTO Expert W](https://www.nrjbox.se/document/blauberg/smart.home.pdf)
+[Blauberg smart home specification for the original VENTO Expert W](https://www.nrjbox.se/document/blauberg/smart.home.pdf)
 
-[Changelog](CHANGELOG.md) · [Beiträge](CONTRIBUTION.md) · [Sicherheit](SECURITY.md)
+[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTION.md) · [Security](SECURITY.md)

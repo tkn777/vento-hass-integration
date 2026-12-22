@@ -53,8 +53,8 @@ jobs:
           fi
 
           archive="vento-hass-integration-$GITHUB_REF_NAME.zip"
-          git archive --format=zip --output="$RUNNER_TEMP/$archive" HEAD \
-            "$component" dashboard-vento.yaml README.md LICENSE
+          git archive --format=zip --output="$RUNNER_TEMP/$archive" \
+            HEAD:custom_components
       - name: Publish release
         shell: bash
         env:

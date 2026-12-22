@@ -1,0 +1,44 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+    "python.terminal.activateEnvironment": true,
+    "python.terminal.activateEnvInCurrentTerminal": true,
+    "terminal.integrated.profiles.windows": {
+        "Git Bash": {
+            "path": "C:\\Program Files\\Git\\bin\\bash.exe",
+            "args": [
+                "-i"
+            ],
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "Git Bash",
+    "python.analysis.typeCheckingMode": "strict",
+    "python.analysis.ignore": [
+        "**/tests/**",
+    ],
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll": "explicit",
+        "source.organizeImports": "explicit"
+    },
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.rulers": [
+            240
+        ],
+        "editor.wordWrapColumn": 240,
+        "editor.detectIndentation": false,
+        "editor.autoIndent": "full",
+        "editor.formatOnPaste": true,
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true
+    },
+    "ruff.enable": true,
+    "outline.showVariables": false,
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true,
+    "cSpell.ignorePaths": [
+        "release/*.sh",
+        "tests/*.py"
+    ],
+    "todo-tree.ripgrep.ripgrep": "C:\\ProgramData\\chocolatey\\bin\\rg.exe",
+}
