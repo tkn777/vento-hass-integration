@@ -3,8 +3,6 @@
 from ipaddress import IPv4Address
 from typing import Any
 
-import probatio as vol
-
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_HOST, CONF_NAME
 from homeassistant.helpers.selector import (
@@ -15,6 +13,13 @@ from homeassistant.helpers.selector import (
 
 from .const import CONF_TIMER_ORDER, DOMAIN
 from .protocol import read_control
+
+try:
+    import probatio as vol
+except ModuleNotFoundError as err:
+    if err.name != "probatio":
+        raise
+    import voluptuous as vol
 
 SCHEMA = vol.Schema(
     {

@@ -13,19 +13,31 @@ permissions:
 jobs:
   lint:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.12', '3.13', '3.14', '3.15', '3.16-dev']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      # actions/setup-python v7.1.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          python-version: '3.14'
+          python-version: ${{ matrix.python-version }}
       - name: Install lint tools
-        run: python -m pip install -r requirements-dev.txt
+        run: |
+          python -m pip install "pip>=25.1"
+          python -m pip install --group lint
       - name: Lint Python
         run: python -m ruff check custom_components
+      - name: Check Python syntax
+        run: python -m compileall -q custom_components
       - name: Lint YAML
-        run: python -m yamllint -d relaxed .github dashboard-vento.yaml
+        if: matrix.python-version == '3.14'
+        run: |
+          python -m pip install --group dev
+          python -m yamllint -d relaxed .github dashboard-vento.yaml
       - name: Validate integration JSON
         shell: bash
         run: |

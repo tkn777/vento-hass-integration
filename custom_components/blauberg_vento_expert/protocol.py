@@ -1,4 +1,4 @@
-"""Local UDP protocol of the original VENTO Expert W."""
+"""Local UDP protocol of the original VENTO Expert A50-1 W."""
 
 import asyncio
 from ipaddress import IPv4Address

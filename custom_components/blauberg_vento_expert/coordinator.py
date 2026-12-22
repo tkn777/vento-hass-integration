@@ -56,7 +56,7 @@ class VentoCoordinator(DataUpdateCoordinator[VentoState]):
             identifiers={(DOMAIN, entry.entry_id)},
             name=entry.title,
             manufacturer="Blauberg",
-            model="VENTO Expert (legacy protocol)",
+            model="VENTO Expert A50-1 W",
         )
 
     async def _async_update_data(self) -> VentoState:

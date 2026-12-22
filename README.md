@@ -2,8 +2,8 @@
 
 Home Assistant integration for Blauberg VENTO units.
 
-This local Python integration supports the original VENTO Expert W with
-`mobile` requests and `master` replies on UDP port 4000.
+This local Python integration supports the original Blauberg VENTO Expert A50-1 W
+with `mobile` requests and `master` replies on UDP port 4000.
 Each Home Assistant entry represents one master and its group. If you have
 three independently reachable masters, create three entries. If you have one
 master with two linked units, create a single entry for the master. The master
@@ -66,6 +66,6 @@ The integration reads the current state before sending a toggle command. It
 sends the command once even if the device does not acknowledge it. After a
 change, it reads the state again and reports any mismatch.
 
-[Blauberg smart home specification for the original VENTO Expert W](https://www.nrjbox.se/document/blauberg/smart.home.pdf)
+[Blauberg smart home specification for the original VENTO Expert A50-1 W](https://www.nrjbox.se/document/blauberg/smart.home.pdf)
 
 [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTION.md) · [Security](SECURITY.md)
