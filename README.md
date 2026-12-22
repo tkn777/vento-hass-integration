@@ -1,5 +1,8 @@
 # vento-hass-integration
 
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Home Assistant custom integration](https://img.shields.io/badge/Home%20Assistant-Custom%20integration-18BCF2?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
+
 Home Assistant integration for Blauberg VENTO units.
 
 ## 🧩 Supported models
@@ -18,6 +21,22 @@ three independently reachable masters, create three entries. If you have one
 master with two linked units, create a single entry for the master. The master
 controls the group, and the integration uses the slots reported by the master
 to show which linked units are online.
+
+## 🏠 Home Assistant OS installation
+
+1. Download `vento-hass-integration-v<VERSION>.zip` from the **Assets** list
+   of the release you want. [GitHub releases](https://github.com/tkn777/vento-hass-integration/releases)
+2. Open the Home Assistant `config` share from your computer. This is the
+   directory containing `configuration.yaml`. [Samba share setup](https://www.home-assistant.io/common-tasks/os/#installing-and-using-the-samba-share-app)
+3. Extract the ZIP on your computer. Create `custom_components` inside the
+   `config` share if needed, then copy the extracted `blauberg_vento_expert`
+   folder into it. The manifest should be at
+   `config/custom_components/blauberg_vento_expert/manifest.json`.
+4. In Home Assistant, go to **Settings → System**, open the power menu, and
+   choose **Restart Home Assistant**. [Restart instructions](https://www.home-assistant.io/common-tasks/general/restarting/#to-restart-home-assistant-from-the-ui)
+5. Go to **Settings → Devices & services → Add integration** and search for
+   **Blauberg VENTO Expert**. Enter a name and the IPv4 address of your master.
+   Home Assistant must be able to reach it on UDP port 4000.
 
 <a name="container-installation"></a>
 
