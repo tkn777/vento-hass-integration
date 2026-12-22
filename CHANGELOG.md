@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.0.0-beta.1]
+
 - Support Python 3.12 and run CI lint and syntax checks on Python 3.12, 3.13,
   3.14, 3.15, and 3.16-dev.
 - Declare development dependencies in `pyproject.toml`.
@@ -20,3 +22,5 @@
   three masters.
 - Contribution guidelines, a security policy, GitHub workflows for linting and
   releases, and automated dependency update proposals from Dependabot.
+- Document versioning, release preparation, and artifact verification in the
+  release policy.

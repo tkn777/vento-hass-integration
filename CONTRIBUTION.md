@@ -34,9 +34,5 @@ Python 3.14.
 
 ## Releases
 
-The version in the integration manifest and the `## [VERSION]` heading in the
-changelog must match the `vVERSION` tag. Pushing that tag starts the release
-workflow. Once the checks pass, the workflow publishes an installation ZIP with
-release notes from the changelog. The same ZIP is used across Python versions.
-A tag with a prerelease suffix such as
-`v1.0.0-beta.1` creates a GitHub prerelease.
+Follow the [release policy](RELEASE_POLICY.md) when preparing or publishing a
+release.
