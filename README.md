@@ -2,6 +2,8 @@
 
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Home Assistant custom integration](https://img.shields.io/badge/Home%20Assistant-Custom%20integration-18BCF2?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
+[![Lint status](https://github.com/tkn777/vento-hass-integration/actions/workflows/lint.yml/badge.svg?branch=main&event=push)](https://github.com/tkn777/vento-hass-integration/actions/workflows/lint.yml)
+[![MIT license](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 Home Assistant integration for Blauberg VENTO units.
 

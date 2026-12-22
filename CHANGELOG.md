@@ -6,6 +6,7 @@
   [Blauberg source artwork](https://blaubergventilatoren.de/upload/favicon-blaub.svg)
 - Add Python and Home Assistant badges and document installation on Home
   Assistant OS.
+- Add lint status and MIT license badges to the README.
 
 ## [1.0.0-beta.1]
 
