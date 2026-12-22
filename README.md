@@ -2,7 +2,7 @@
 
 Home Assistant integration for Blauberg VENTO units.
 
-## Supported models
+## 🧩 Supported models
 
 This integration targets Blauberg **VENTO Expert** and **VENTO Expert Duo**
 units that use the original local smart home protocol. Blauberg documents this
@@ -19,11 +19,12 @@ master with two linked units, create a single entry for the master. The master
 controls the group, and the integration uses the slots reported by the master
 to show which linked units are online.
 
-## Container installation
+<a name="container-installation"></a>
 
-1. Download the versioned installation ZIP from the release's **Assets** list.
-   For example, the ZIP for tag `v1.0.0-beta.1` is
-   `vento-hass-integration-v1.0.0-beta.1.zip`. [GitHub releases](https://github.com/tkn777/vento-hass-integration/releases)
+## 📦 Container installation
+
+1. Download `vento-hass-integration-v<VERSION>.zip` from the **Assets** list
+   of the release you want. [GitHub releases](https://github.com/tkn777/vento-hass-integration/releases)
 2. Extract the ZIP directly into `/config/custom_components/` in your
    Home Assistant volume. Verify that the container can read
    `/config/custom_components/blauberg_vento_expert/manifest.json`.
@@ -47,7 +48,7 @@ configuration editor. Adjust the entity IDs and sections if you use different
 names, the default entity IDs are already in use, or you have fewer than three
 independent masters. You can also copy a section into an existing dashboard.
 
-## Features
+## ⚙️ Features
 
 | Area | Monitoring and controls |
 | --- | --- |
@@ -62,7 +63,7 @@ The integration marks values as unavailable when the unit omits them from its
 response. Wi-Fi setup, device pairing, and firmware maintenance fall outside the
 documented UDP commands for this generation.
 
-## Timer byte order
+## ⏱️ Timer byte order
 
 Timer durations are sent as three-byte values in seconds. In the example
 settings reply, `00 70 80` represents eight hours in big-endian order.

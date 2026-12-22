@@ -8,6 +8,7 @@
 - The release ZIP contains the contents of `custom_components/` and can be
   extracted directly into `/config/custom_components/`.
 - Document release ZIP installation and VENTO model compatibility.
+- Add README section icons and a version-independent release ZIP reference.
 - Clarify timer byte order using the settings reply example and simplify the
   byte-order labels in the configuration dialog.
 - Local Home Assistant integration for Blauberg VENTO Expert and VENTO Expert
