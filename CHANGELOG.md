@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Add the Blauberg fan symbol as the Home Assistant integration icon.
+  [Blauberg source artwork](https://blaubergventilatoren.de/upload/favicon-blaub.svg)
+
 ## [1.0.0-beta.1]
 
 - Support Python 3.12 and run CI lint and syntax checks on Python 3.12, 3.13,
