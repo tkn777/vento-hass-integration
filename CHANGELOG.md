@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.0.0]
+
 - Add the Blauberg fan symbol as the Home Assistant integration icon.
   [Blauberg source artwork](https://blaubergventilatoren.de/upload/favicon-blaub.svg)
 - Add Python and Home Assistant badges and document installation on Home
