@@ -100,4 +100,18 @@ The integration reads the current state before sending a toggle command. It
 sends the command once even if the device does not acknowledge it. After a
 change, it reads the state again and reports any mismatch.
 
+## 🪨 Project Status (December 2026)
+
+This project is a deliberately small, complete integration.
+
+Its feature set is stable and sufficient for its intended purpose.
+Future changes will primarily consist of bug fixes, portability improvements, documentation updates, and selected feature enhancements.
+
+A low commit frequency is therefore a sign of maturity, not abandonment.
+
+## 🪶 License
+
+MIT License  
+Copyright © 2026-2027 Thomas Kuhlmann
+
 [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTION.md) · [Security](SECURITY.md)
